@@ -1,10 +1,10 @@
-# TS/JS Python Lens
+# TS/JS -> Python viewer
 
 A deterministic, AST-based VS Code extension that acts as a **read-only translation layer**, letting you view TypeScript and JavaScript files (`.ts`, `.tsx`, `.js`, `.jsx`) as clean Python syntax. Motivation behind this extension is because I am more familiar to reading Python code than JS/TS code.
 
 ## Features
 
-- **Instant Deterministic AST Translation:** Uses the TypeScript Compiler API.
+- **Instant Deterministic AST Translation:** Uses the TypeScript Compiler API. q
 - **Live Sync:** Editing the original TS/JS file automatically updates the Python view.
 - **Bidirectional Cursor Highlight & Scroll Sync:** Moving your cursor in the TS/JS file highlights the matching Python line, and vice versa.
 - **Hover to Inspect Original TS/JS:** Hover any line in the Python view to see the exact original TypeScript/JavaScript source line.
