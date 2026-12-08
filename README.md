@@ -4,7 +4,7 @@ A deterministic, AST-based VS Code extension that acts as a **read-only translat
 
 ## Features
 
-- **Instant Deterministic AST Translation:** Uses the TypeScript Compiler API locally (no network or LLM latency).
+- **Instant Deterministic AST Translation:** Uses the TypeScript Compiler API.
 - **Live Sync:** Editing the original TS/JS file automatically updates the Python view.
 - **Bidirectional Cursor Highlight & Scroll Sync:** Moving your cursor in the TS/JS file highlights the matching Python line, and vice versa.
 - **Hover to Inspect Original TS/JS:** Hover any line in the Python view to see the exact original TypeScript/JavaScript source line.
@@ -25,12 +25,12 @@ A deterministic, AST-based VS Code extension that acts as a **read-only translat
 
 ## Settings
 
-| Setting | Default | Description |
-|---|---|---|
-| `tsPyLens.idiomaticTransforms` | `true` | Convert JS idioms (`console.log`, `.map`/`.filter`, C-style `for`, `.length`) into Python idioms |
-| `tsPyLens.includeTypeHints` | `true` | Emit Python type annotations from TypeScript types |
-| `tsPyLens.showOriginalLineComments` | `false` | Append `# L<num>` comments referencing original TS/JS line numbers |
-| `tsPyLens.syncSelection` | `true` | Sync cursor highlight & scroll between original and Python views |
+| Setting                               | Default   | Description                                                                                                |
+| ------------------------------------- | --------- | ---------------------------------------------------------------------------------------------------------- |
+| `tsPyLens.idiomaticTransforms`      | `true`  | Convert JS idioms (`console.log`, `.map`/`.filter`, C-style `for`, `.length`) into Python idioms |
+| `tsPyLens.includeTypeHints`         | `true`  | Emit Python type annotations from TypeScript types                                                         |
+| `tsPyLens.showOriginalLineComments` | `false` | Append `# L<num>` comments referencing original TS/JS line numbers                                       |
+| `tsPyLens.syncSelection`            | `true`  | Sync cursor highlight & scroll between original and Python views                                           |
 
 ## Development
 
@@ -40,3 +40,23 @@ npm test
 ```
 
 Press **F5** in VS Code to launch an Extension Development Host with the extension loaded.
+
+## Compile & Install in VS Code
+
+1. Compile and package the extension into a `.vsix` file:
+
+```bash
+npm install
+npm run compile
+npm run package
+```
+
+2. Install the generated `.vsix` package in VS Code:
+
+```bash
+code --install-extension ts-py-lens-0.1.0.vsix
+```
+
+Alternatively, open the **Extensions** view in VS Code, click the **`...`** menu, select **Install from VSIX...**, and choose `ts-py-lens-0.1.0.vsix`.
+
+3. Open the Command Palette (`Ctrl+Shift+P`, or `Cmd+Shift+P` on macOS) and run **`Developer: Reload Window`** to activate the installed extension.
