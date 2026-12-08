@@ -1,0 +1,113 @@
+{
+  "name": "ts-py-lens",
+  "displayName": "TS/JS Python Lens",
+  "description": "Read-only deterministic AST translation layer that renders TypeScript and JavaScript files as Python.",
+  "version": "0.1.0",
+  "publisher": "local",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:tsPyLens.openBeside",
+    "onCommand:tsPyLens.openInPlace",
+    "onCommand:tsPyLens.jumpToSource"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "tsPyLens.openBeside",
+        "title": "TS/JS Python Lens: Open Python View Beside",
+        "icon": "$(open-preview)"
+      },
+      {
+        "command": "tsPyLens.openInPlace",
+        "title": "TS/JS Python Lens: Open Python View"
+      },
+      {
+        "command": "tsPyLens.jumpToSource",
+        "title": "TS/JS Python Lens: Jump to Original TS/JS Line",
+        "icon": "$(go-to-file)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "tsPyLens.openBeside",
+          "when": "editorLangId =~ /^(typescript|javascript|typescriptreact|javascriptreact)$/",
+          "group": "navigation"
+        },
+        {
+          "command": "tsPyLens.jumpToSource",
+          "when": "resourceScheme == ts-py-lens",
+          "group": "navigation"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "tsPyLens.openBeside",
+          "when": "editorLangId =~ /^(typescript|javascript|typescriptreact|javascriptreact)$/",
+          "group": "navigation@1"
+        },
+        {
+          "command": "tsPyLens.jumpToSource",
+          "when": "resourceScheme == ts-py-lens",
+          "group": "navigation@1"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "tsPyLens.openBeside",
+        "key": "ctrl+alt+p",
+        "mac": "cmd+alt+p",
+        "when": "editorTextFocus && editorLangId =~ /^(typescript|javascript|typescriptreact|javascriptreact)$/"
+      }
+    ],
+    "configuration": {
+      "title": "TS/JS Python Lens",
+      "properties": {
+        "tsPyLens.idiomaticTransforms": {
+          "type": "boolean",
+          "default": true,
+          "description": "Translate common JS/TS idioms into Python equivalents (e.g., console.log -> print, .map/.filter -> list comprehensions, C-style for -> range)."
+        },
+        "tsPyLens.includeTypeHints": {
+          "type": "boolean",
+          "default": true,
+          "description": "Include Python type annotations translated from TypeScript types."
+        },
+        "tsPyLens.showOriginalLineComments": {
+          "type": "boolean",
+          "default": false,
+          "description": "Append original TS/JS line numbers as trailing comments."
+        },
+        "tsPyLens.syncSelection": {
+          "type": "boolean",
+          "default": true,
+          "description": "Sync cursor highlight and scroll position between the TS/JS source and Python view."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -p ./ --watch",
+    "check": "tsc -p ./ --noEmit",
+    "test": "npm run compile && node --test test/*.test.cjs",
+    "package": "npm run compile && vsce package --no-yarn --allow-missing-repository"
+  },
+  "dependencies": {
+    "typescript": "^5.3.3"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.6.0"
+  }
+}
